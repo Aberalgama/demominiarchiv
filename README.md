@@ -76,6 +76,9 @@ Vorgehen: Jede generierte Datei selbst gelesen, manuell getestet (curl / Swagger
 - Category im Backend umgesetzt und im Frontend auch (an 3 Stellen) -> Sollte man aus dem Backend holen und damit die Daten nicht mehrfach halten
 - Keine Authentifizierung / JWT (W2) – bewusst nicht umgesetzt
 - Keine E2E-Tests (W4) – nur manuelle Tests
+- CI Script könnte sicherlich verbessert werden um das Backend beim Security nicht erneut zu bauen und stattdessen das Artifact zu benutzen
+- Code Formatierung / Prettier wurden nicht umgesetzt
+- Wenig Zeit gehabt um all das sauber zu testen
 
 ## Projektstruktur
 miniarchiv/
