@@ -62,12 +62,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Java 21 einrichten
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
+      - name: Backend JAR bauen (ohne Tests, die liefen schon)
+        run: mvn -B -q package -DskipTests
+        working-directory: ./backend
+
       - name: Backend Image bauen
         run: docker build -t miniarchiv-backend:ci ./backend
 
       - name: Trivy Scan (Backend Image)
-        uses: aquasecurity/trivy-action@0.24.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
+          version: v0.77.0
           image-ref: miniarchiv-backend:ci
           format: table
           exit-code: '0'
